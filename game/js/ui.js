@@ -55,7 +55,7 @@ export class UIController {
     document.getElementById('hud').style.display = 'none';
     const progress = loadProgress();
     this.overlay.style.display = 'flex';
-    this.overlay.innerHTML = `<h1>LANTERN LANE</h1><div class="level-grid" id="level-grid"></div><div class="howto" id="howto"><h3>How to play</h3><ul><li>Two panels, five differences each scene.</li><li>Click a difference on either panel to mark it.</li><li>Hints: 3 per scene (H). Wrong clicks cost 5s.</li><li>Finish under par time for 3 stars.</li></ul></div>`;
+    this.overlay.innerHTML = `<h1>LANTERN LANE</h1><div class="level-grid" id="level-grid"></div><div class="howto" id="howto"><h3>How to play</h3><ul><li>Two panels, up to 11 differences each scene.</li><li>Click a difference on either panel to mark it.</li><li>Hints: 3 per scene (H). Wrong clicks cost 5s.</li><li>Finish under par time for 3 stars.</li></ul></div>`;
     const grid = document.getElementById('level-grid');
     SCENES.forEach(s => {
       const card = document.createElement('div');

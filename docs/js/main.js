@@ -133,7 +133,8 @@ const game = {
 };
 
 ui.setGame(game);
-const loop = (dt) => {
+const loop = () => {
+    const dt = Math.min(engine.dt || 0, 0.1);
     if (state.screen === 'playing') {
         state.timer += dt; if (state.shake > 0) state.shake -= dt;
         if (engine.pressed.has('ArrowLeft')) state.reticle.x = Math.max(0, state.reticle.x - 320 * dt);
