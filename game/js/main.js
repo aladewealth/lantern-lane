@@ -41,15 +41,19 @@ const drawFrame = () => {
         const scene = sceneMap[state.id];
         scene.drawScene(L_CTX, PANEL_W, PANEL_H, PALETTES[state.id], makeRng(state.seed), [], state.timer);
         scene.drawScene(R_CTX, PANEL_W, PANEL_H, PALETTES[state.id], makeRng(state.seed), scene.DIFFS, state.timer);
+        ctx.filter = 'brightness(1.62) saturate(1.25)';
         ctx.drawImage(L_CANVAS, LEFT_X + dx, PANEL_Y + dy); ctx.drawImage(R_CANVAS, RIGHT_X + dx, PANEL_Y + dy);
+        ctx.filter = 'none';
+        ctx.shadowColor = UI.amberBright; ctx.shadowBlur = 14;
         state.found.forEach(i => {
-            const d = scene.DIFFS[i]; const age = state.timer - state.foundAt[i], t = Math.min(age / 0.3, 1);
+            const d = scene.DIFFS[i]; const age = state.timer - state.foundAt[i], t = Math.min(Math.max(age / 0.3, 0.55), 1);
             [LEFT_X, RIGHT_X].forEach(ox => {
-                ctx.strokeStyle = UI.amberBright; ctx.lineWidth = 3; ctx.globalAlpha = t;
-                ctx.beginPath(); ctx.arc(ox + d.x, PANEL_Y + d.y, d.r + 6, 0, 7); ctx.stroke();
-                ctx.strokeStyle = UI.amber; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(ox + d.x, PANEL_Y + d.y, d.r - 2, 0, 7); ctx.stroke();
+                ctx.strokeStyle = UI.amberBright; ctx.lineWidth = 4; ctx.globalAlpha = t;
+                ctx.beginPath(); ctx.arc(ox + d.x, PANEL_Y + d.y, d.r + 9, 0, 7); ctx.stroke();
+                ctx.fillStyle = UI.amberBright; ctx.beginPath(); ctx.arc(ox + d.x, PANEL_Y + d.y, 3.5, 0, 7); ctx.fill();
             });
         });
+        ctx.shadowBlur = 0; ctx.globalAlpha = 1;
         if (state.hintPulse && state.timer < state.hintPulse.until) {
             const d = scene.DIFFS[state.hintPulse.i], r = d.r * (1 + 0.15 * Math.sin(state.timer * 8));
             [LEFT_X, RIGHT_X].forEach(ox => {
